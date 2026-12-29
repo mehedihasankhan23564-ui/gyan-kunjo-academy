@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>জ্ঞানকুঞ্জ একাডেমি | Gyan Kunjo Academy</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Hind Siliguri (Bengali) & Plus Jakarta Sans (English) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        forest: {
+                            950: '#0a2b17',
+                            900: '#0e3a1f',
+                            800: '#134e2a', // Primary deep forest green
+                            700: '#1b5e35',
+                            600: '#237543',
+                            100: '#e6f2ea',
+                            50: '#f2f8f4',
+                        },
+                        gold: {
+                            700: '#a1770d',
+                            600: '#b88811',
+                            500: '#d4a017', // Primary warm golden yellow
+                            400: '#f59e0b',
+                            300: '#fcd34d',
+                            100: '#fef3c7',
+                            50: '#fffbeb',
+                        },
+                        cream: {
+                            50: '#fdfcf9',
+                            100: '#faf8f2', // Soft cream background
+                            200: '#f2ede1',
+                        }
+                    },
+                    fontFamily: {
+                        bengali: ['"Hind Siliguri"', 'sans-serif'],
+                        english: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Hind Siliguri', 'Plus Jakarta Sans', sans-serif;
+            background-color: #faf8f2;
+            color: #1f2937;
+        }
+        /* Subtle botanical leaf background pattern for hero */
+        .hero-pattern {
+            background-color: #134e2a;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(212, 160, 23, 0.14) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(35, 117, 67, 0.45) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5C25 15 15 20 5 25C15 30 25 35 30 45C35 35 45 30 55 25C45 20 35 15 30 5Z' fill='%23ffffff' fill-opacity='0.03'/%3E%3C/svg%3E");
+        }
+        /* Floating gentle animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+        /* Modal / Toast transition */
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.95) translateY(10px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-forest-950">
+
+    <!-- Top Announcement Bar -->
+    <div class="bg-forest-950 text-cream-100 text-xs sm:text-sm py-2 px-4 text-center border-b border-forest-800">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-semibold bg-gold-500 text-forest-950">নতুন ব্যাচ</span>
+            <span>২০২৭ শিক্ষাবর্ষে পঞ্চম থেকে দশম শ্রেণির নতুন ব্যাচে ভর্তি চলছে!</span>
+            <a href="#admission" class="underline text-gold-300 hover:text-gold-100 font-medium ml-1 transition">এখনই আবেদন করুন →</a>
+        </div>
+    </div>
+
+    <!-- 1. Sticky Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-cream-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo + Brand Name -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <!-- Custom Circular Emblem SVG -->
+                    <div class="w-12 h-12 sm:w-14 sm:h-14 flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                        <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full drop-shadow-sm">
+                            <!-- Outer Circle -->
+                            <circle cx="60" cy="60" r="56" fill="#faf8f2" stroke="#d4a017" stroke-width="3"/>
+                            <circle cx="60" cy="60" r="50" fill="none" stroke="#134e2a" stroke-width="1.5" stroke-dasharray="3 2"/>
+                            <!-- Subtle Glow -->
+                            <circle cx="60" cy="52" r="28" fill="#e6f2ea"/>
+                            <!-- Tree Trunk & Branches -->
+                            <path d="M57 74 C57 62, 58 55, 60 44 C62 55, 63 62, 63 74 Z" fill="#134e2a"/>
+                            <path d="M60 56 C52 52, 46 46, 44 40" stroke="#134e2a" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M60 54 C68 50, 74 44, 76 38" stroke="#134e2a" stroke-width="2.5" stroke-linecap="round"/>
+                            <!-- Tree Leaves (Knowledge Canopy) -->
+                            <path d="M60 22 C66 26, 68 34, 60 42 C52 34, 54 26, 60 22 Z" fill="#1b5e35"/>
+                            <path d="M44 28 C51 28, 55 34, 52 41 C45 40, 41 34, 44 28 Z" fill="#237543"/>
+                            <path d="M76 28 C79 34, 75 40, 68 41 C65 34, 69 28, 76 28 Z" fill="#237543"/>
+                            <path d="M35 38 C42 36, 48 41, 47 47 C40 48, 34 44, 35 38 Z" fill="#134e2a"/>
+                            <path d="M85 38 C86 44, 80 48, 73 47 C72 41, 78 36, 85 38 Z" fill="#134e2a"/>
+                            <!-- Small Gold Stars/Sparkles -->
+                            <path d="M38 25 L39.5 28 L42.5 29.5 L39.5 31 L38 34 L36.5 31 L33.5 29.5 L36.5 28 Z" fill="#d4a017"/>
+                            <path d="M82 23 L83 25.5 L85.5 26.5 L83 27.5 L82 30 L81 27.5 L78.5 26.5 L81 25.5 Z" fill="#d4a017"/>
+                            <!-- Graduation Cap at Top -->
+                            <polygon points="60,11 76,17 60,23 44,17" fill="#134e2a"/>
+                            <rect x="53" y="20" width="14" height="5" rx="1" fill="#1b5e35"/>
+                            <path d="M76 17 L76 26" stroke="#d4a017" stroke-width="2" stroke-linecap="round"/>
+                            <circle cx="76" cy="27" r="2" fill="#d4a017"/>
+                            <!-- Open Book -->
+                            <path d="M24 78 Q42 70 60 80 Q78 70 96 78 L93 90 Q76 82 60 92 Q44 82 27 90 Z" fill="#134e2a"/>
+                            <path d="M28 75 Q44 68 60 77 Q76 68 92 75 L90 83 Q76 76 60 85 Q44 76 30 83 Z" fill="#ffffff" stroke="#d4a017" stroke-width="1.2"/>
+                            <line x1="60" y1="77" x2="60" y2="91" stroke="#d4a017" stroke-width="1.5"/>
+                            <!-- Golden Ribbon Accent under book -->
+                            <path d="M40 97 L60 103 L80 97" stroke="#d4a017" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-bold text-forest-800 leading-tight">জ্ঞানকুঞ্জ একাডেমি</h1>
+                        <p class="font-english text-[11px] sm:text-xs font-bold tracking-wider text-gold-600 uppercase">Gyan Kunjo Academy</p>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden lg:flex items-center gap-7 font-medium text-gray-700">
+                    <a href="#home" class="hover:text-forest-800 transition relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all">হোম</a>
+                    <a href="#about" class="hover:text-forest-800 transition relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all">আমাদের সম্পর্কে</a>
+                    <a href="#courses" class="hover:text-forest-800 transition relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all">কোর্স ও ব্যাচ</a>
+                    <a href="#notices" class="hover:text-forest-800 transition relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all">নোটিশ বোর্ড</a>
+                    <a href="#admission" class="hover:text-forest-800 transition relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-0.5 after:bg-gold-500 hover:after:w-full after:transition-all">ভর্তি ও যোগাযোগ</a>
+                </nav>
+
+                <!-- CTA Button + Mobile Hamburger -->
+                <div class="flex items-center gap-3">
+                    <a href="#admission" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-forest-950 font-bold px-5 py-2.5 rounded-full shadow-md hover:shadow-lg transition-all transform hover:-translate-y-0.5 text-sm">
+                        <span>ভর্তি চলছে</span>
+                        <span class="font-english text-xs bg-forest-950/10 px-2 py-0.5 rounded-full">Enroll Now</span>
+                    </a>
+                    <!-- Mobile Menu Toggle -->
+                    <button id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-xl text-forest-800 hover:bg-forest-50 transition focus:outline-none">
+                        <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-cream-200 shadow-lg">
+            <div class="px-4 py-4 space-y-2">
+                <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-gray-800 hover:bg-forest-50 hover:text-forest-800">হোম</a>
+                <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-gray-800 hover:bg-forest-50 hover:text-forest-800">আমাদের সম্পর্কে ও বৈশিষ্ট্য</a>
+                <a href="#courses" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-gray-800 hover:bg-forest-50 hover:text-forest-800">কোর্স ও ব্যাচসমূহ</a>
+                <a href="#notices" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-gray-800 hover:bg-forest-50 hover:text-forest-800">নোটিশ বোর্ড</a>
+                <a href="#admission" class="mobile-link block px-4 py-2.5 rounded-xl font-medium text-gray-800 hover:bg-forest-50 hover:text-forest-800">ভর্তি ও যোগাযোগ</a>
+                <a href="#admission" class="mobile-link mt-2 block text-center bg-gold-500 text-forest-950 font-bold px-5 py-3 rounded-xl shadow">ভর্তি চলছে (Enroll Now)</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-pattern relative overflow-hidden text-white pt-16 pb-20 sm:pt-24 sm:pb-28">
+        <!-- Decorative Top-right Blur -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-forest-600/30 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Hero Text Column -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <!-- Admission Badge -->
+                    <div class="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-gold-400/50 rounded-full px-4 py-1.5 mb-6">
+                        <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+                        <span class="text-gold-300 font-semibold text-sm sm:text-base">ভর্তি চলছে! নতুন ব্যাচ</span>
+                    </div>
+
+                    <h2 class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-4">
+                        জ্ঞানকুঞ্জ একাডেমি
+                        <span class="block text-gold-400 text-2xl sm:text-4xl lg:text-[2.6rem] mt-2 font-semibold">শেখার আনন্দ, আগামীর সম্ভাবনা</span>
+                    </h2>
+
+                    <p class="text-cream-100/90 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+                        পঞ্চম শ্রেণি থেকে দশম শ্রেণি (SSC) পর্যন্ত প্রতিটি শিক্ষার্থীর মেধা বিকাশ, সঠিক দিকনির্দেশনা এবং যত্নশীল তত্ত্বাবধানের (Careful Guidance) এক বিশ্বস্ত প্রতিষ্ঠান। আমরা মুখস্থবিদ্যার বদলে বুঝে শেখায় বিশ্বাসী।
+                    </p>
+
+                    <!-- Action Buttons -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#admission" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-400 hover:to-gold-500 text-forest-950 font-bold text-lg px-8 py-3.5 rounded-2xl shadow-xl shadow-gold-900/20 transition-all transform hover:-translate-y-1">
+                            <span>অনলাইনে ভর্তি হোন</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </a>
+                        <a href="#courses" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-sm border border-white/25 text-white font-semibold text-lg px-8 py-3.5 rounded-2xl transition-all">
+                            <span>কোর্সসমূহ দেখুন</span>
+                        </a>
+                    </div>
+
+                    <!-- Mini Trust Stats -->
+                    <div class="mt-10 pt-8 border-t border-white/15 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-gold-400">৫ম–১০ম</div>
+                            <div class="text-xs sm:text-sm text-cream-200">শ্রেণি পর্যন্ত</div>
+                        </div>
+                        <div class="border-x border-white/15 px-2">
+                            <div class="text-2xl sm:text-3xl font-bold text-gold-400">১০০%</div>
+                            <div class="text-xs sm:text-sm text-cream-200">যত্নশীল গাইডলাইন</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-bold text-gold-400">নিয়মিত</div>
+                            <div class="text-xs sm:text-sm text-cream-200">পরীক্ষা ও মূল্যায়ন</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Emblem Card Column -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="animate-float relative bg-cream-50 text-forest-900 rounded-3xl p-8 shadow-2xl border-4 border-gold-500/80 max-w-sm w-full text-center">
+                        <!-- Badge -->
+                        <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold-500 text-forest-950 text-xs font-bold px-4 py-1.5 rounded-full shadow-md uppercase tracking-wide font-english">
+                            Careful Guidance
+                        </div>
+                        <!-- Large Logo Emblem -->
+                        <div class="w-40 h-40 mx-auto my-2">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                <circle cx="60" cy="60" r="56" fill="#faf8f2" stroke="#d4a017" stroke-width="3"/>
+                                <circle cx="60" cy="60" r="50" fill="none" stroke="#134e2a" stroke-width="1.5" stroke-dasharray="3 2"/>
+                                <circle cx="60" cy="52" r="28" fill="#e6f2ea"/>
+                                <path d="M57 74 C57 62, 58 55, 60 44 C62 55, 63 62, 63 74 Z" fill="#134e2a"/>
+                                <path d="M60 56 C52 52, 46 46, 44 40" stroke="#134e2a" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M60 54 C68 50, 74 44, 76 38" stroke="#134e2a" stroke-width="2.5" stroke-linecap="round"/>
+                                <path d="M60 22 C66 26, 68 34, 60 42 C52 34, 54 26, 60 22 Z" fill="#1b5e35"/>
+                                <path d="M44 28 C51 28, 55 34, 52 41 C45 40, 41 34, 44 28 Z" fill="#237543"/>
+                                <path d="M76 28 C79 34, 75 40, 68 41 C65 34, 69 28, 76 28 Z" fill="#237543"/>
+                                <path d="M35 38 C42 36, 48 41, 47 47 C40 48, 34 44, 35 38 Z" fill="#134e2a"/>
+                                <path d="M85 38 C86 44, 80 48, 73 47 C72 41, 78 36, 85 38 Z" fill="#134e2a"/>
+                                <path d="M38 25 L39.5 28 L42.5 29.5 L39.5 31 L38 34 L36.5 31 L33.5 29.5 L36.5 28 Z" fill="#d4a017"/>
+                                <path d="M82 23 L83 25.5 L85.5 26.5 L83 27.5 L82 30 L81 27.5 L78.5 26.5 L81 25.5 Z" fill="#d4a017"/>
+                                <polygon points="60,11 76,17 60,23 44,17" fill="#134e2a"/>
+                                <rect x="53" y="20" width="14" height="5" rx="1" fill="#1b5e35"/>
+                                <path d="M76 17 L76 26" stroke="#d4a017" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="76" cy="27" r="2" fill="#d4a017"/>
+                                <path d="M24 78 Q42 70 60 80 Q78 70 96 78 L93 90 Q76 82 60 92 Q44 82 27 90 Z" fill="#134e2a"/>
+                                <path d="M28 75 Q44 68 60 77 Q76 68 92 75 L90 83 Q76 76 60 85 Q44 76 30 83 Z" fill="#ffffff" stroke="#d4a017" stroke-width="1.2"/>
+                                <line x1="60" y1="77" x2="60" y2="91" stroke="#d4a017" stroke-width="1.5"/>
+                                <path d="M40 97 L60 103 L80 97" stroke="#d4a017" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-forest-800">জ্ঞানকুঞ্জ একাডেমি</h3>
+                        <p class="font-english text-xs font-bold text-gold-600 tracking-widest uppercase mt-0.5">GYAN KUNJO ACADEMY</p>
+                        <div class="my-4 h-px bg-cream-200"></div>
+                        <p class="text-sm text-gray-600 font-medium">“শিক্ষার আলো ছড়িয়ে দিই, প্রতিটি শিক্ষার্থীর আগামীর পথচলায়।”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. About / Why Choose Us Section -->
+    <section id="about" class="py-16 sm:py-24 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block text-gold-600 font-bold text-sm uppercase tracking-wider mb-2">আমাদের বৈশিষ্ট্যসমূহ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-800">কেন বেছে নেবেন জ্ঞানকুঞ্জ একাডেমি?</h2>
+                <p class="text-gray-600 mt-3 text-base sm:text-lg">সঠিক দিকনির্দেশনা, আনন্দদায়ক পাঠদান ও নিয়মিত মূল্যায়নের মাধ্যমে আমরা গড়ে তুলি শিক্ষার্থীদের উজ্জ্বল ভবিষ্যৎ।</p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Card 1 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl border border-cream-200 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-50 text-forest-800 flex items-center justify-center mb-5 group-hover:bg-forest-800 group-hover:text-gold-400 transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-900 mb-2">যত্নশীল তত্ত্বাবধান</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">প্রতিটি শিক্ষার্থীর দুর্বলতা চিহ্নিত করে আলাদাভাবে যত্ন নেওয়া হয় (Careful Guidance)।</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl border border-cream-200 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-900 mb-2">অভিজ্ঞ শিক্ষকমণ্ডলী</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">বিষয়ভিত্তিক দক্ষ ও আন্তরিক শিক্ষকদের মাধ্যমে সহজ ও সাবলীল ভাষায় পাঠদান।</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl border border-cream-200 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-forest-50 text-forest-800 flex items-center justify-center mb-5 group-hover:bg-forest-800 group-hover:text-gold-400 transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-900 mb-2">নিয়মিত পরীক্ষা ও মূল্যায়ন</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">সাপ্তাহিক ও মাসিক মডেল টেস্টের মাধ্যমে অগ্রগতি যাচাই এবং অভিভাবকদের অবহিতকরণ।</p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="bg-white rounded-3xl p-7 shadow-sm hover:shadow-xl border border-cream-200 transition-all duration-300 hover:-translate-y-1.5 group">
+                    <div class="w-14 h-14 rounded-2xl bg-gold-50 text-gold-600 flex items-center justify-center mb-5 group-hover:bg-gold-500 group-hover:text-forest-950 transition-colors">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-forest-900 mb-2">আধুনিক ও সহজ পাঠদান</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">সৃজনশীল ও বাস্তবভিত্তিক উদাহরণের মাধ্যমে পড়াকে আনন্দদায়ক করে তোলা।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Courses & Batches Section -->
+    <section id="courses" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-block text-gold-600 font-bold text-sm uppercase tracking-wider mb-2">একাডেমিক প্রোগ্রাম</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-forest-800">আমাদের কোর্স ও ব্যাচসমূহ</h2>
+                <p class="text-gray-600 mt-3 text-base sm:text-lg">শিক্ষার্থীর শ্রেণি ও প্রয়োজন অনুযায়ী বেছে নিন উপযুক্ত ব্যাচ এবং আজই আসন নিশ্চিত করুন।</p>
+            </div>
+
+            <!-- Course Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Batch 1: Class 5 -->
+                <div class="flex flex-col bg-cream-50 rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="bg-forest-800 text-white p-6 relative">
+                        <span class="inline-block bg-gold-500 text-forest-950 text-xs font-bold px-3 py-1 rounded-full mb-3">ভিত্তি মজবুত করুন</span>
+                        <h3 class="text-2xl font-bold">পঞ্চম শ্রেণি</h3>
+                        <p class="font-english text-xs text-cream-200 uppercase tracking-wider mt-1">Class 5 Foundation</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 text-sm text-gray-700 mb-6 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>বিষয়সমূহ:</strong> বাংলা, ইংরেজি, গণিত, বিজ্ঞান ও সমাজ</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>সময়সূচি:</strong> শনি–বৃহস্পতি (বিকাল ৩:৩০ – ৫:০০)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span>বেসিক ক্লিয়ার ও সাপ্তাহিক ক্লাস টেস্ট</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectBatchAndScroll('পঞ্চম শ্রেণি (Class 5)')" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold transition shadow-sm group-hover:bg-gold-500 group-hover:text-forest-950">
+                            এই ব্যাচে ভর্তি হোন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Batch 2: Class 6-8 -->
+                <div class="flex flex-col bg-cream-50 rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="bg-forest-700 text-white p-6 relative">
+                        <span class="inline-block bg-gold-500 text-forest-950 text-xs font-bold px-3 py-1 rounded-full mb-3">জনপ্রিয় ব্যাচ</span>
+                        <h3 class="text-2xl font-bold">ষষ্ঠ–অষ্টম শ্রেণি</h3>
+                        <p class="font-english text-xs text-cream-200 uppercase tracking-wider mt-1">Class 6–8 Academic</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 text-sm text-gray-700 mb-6 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>বিষয়সমূহ:</strong> গণিত, ইংরেজি, বিজ্ঞান ও বাংলা ব্যাকরণ</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>সময়সূচি:</strong> শনি–বৃহস্পতি (বিকাল ৪:৩০ – ৬:১৫)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span>অধ্যায়ভিত্তিক নোট ও মাসিক মূল্যায়ন</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectBatchAndScroll('ষষ্ঠ–অষ্টম শ্রেণি (Class 6-8)')" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold transition shadow-sm group-hover:bg-gold-500 group-hover:text-forest-950">
+                            এই ব্যাচে ভর্তি হোন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Batch 3: Class 9-10 (SSC) -->
+                <div class="flex flex-col bg-cream-50 rounded-3xl border-2 border-gold-500 overflow-hidden shadow-md hover:shadow-xl transition-all duration-300 group relative">
+                    <div class="bg-forest-900 text-white p-6 relative">
+                        <span class="inline-block bg-gold-400 text-forest-950 text-xs font-bold px-3 py-1 rounded-full mb-3">বোর্ড পরীক্ষা প্রস্তুতি</span>
+                        <h3 class="text-2xl font-bold">নবম–দশম শ্রেণি</h3>
+                        <p class="font-english text-xs text-gold-300 uppercase tracking-wider mt-1">SSC Preparation</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 text-sm text-gray-700 mb-6 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-bold mt-0.5">✓</span>
+                                <span><strong>বিষয়সমূহ:</strong> সাধারণ ও উচ্চতর গণিত, পদার্থ, রসায়ন, ইংরেজি</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-bold mt-0.5">✓</span>
+                                <span><strong>সময়সূচি:</strong> শনি–বৃহস্পতি (সন্ধ্যা ৬:০০ – ৮:০০)</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-gold-600 font-bold mt-0.5">✓</span>
+                                <span>বোর্ড প্রশ্ন সমাধান ও মডেল টেস্ট সিরিজ</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectBatchAndScroll('নবম–দশম শ্রেণি (SSC Preparation)')" class="w-full py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-forest-950 font-bold transition shadow">
+                            এই ব্যাচে ভর্তি হোন
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Batch 4: Special Care -->
+                <div class="flex flex-col bg-cream-50 rounded-3xl border border-cream-200 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 group">
+                    <div class="bg-gradient-to-br from-gold-600 to-gold-500 text-forest-950 p-6 relative">
+                        <span class="inline-block bg-forest-900 text-white text-xs font-bold px-3 py-1 rounded-full mb-3">সীমিত আসন</span>
+                        <h3 class="text-2xl font-bold">বিশেষ ব্যাচ</h3>
+                        <p class="font-english text-xs text-forest-900/80 font-semibold uppercase tracking-wider mt-1">Special Care Batch</p>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <ul class="space-y-3 text-sm text-gray-700 mb-6 flex-1">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>লক্ষ্য:</strong> দুর্বল শিক্ষার্থীদের জন্য বিশেষ নিবিড় পরিচর্যা</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span><strong>সময়সূচি:</strong> আলোচনা সাপেক্ষে নির্ধারিত</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-forest-700 font-bold mt-0.5">✓</span>
+                                <span>সর্বোচ্চ ৮–১০ জনের ছোট ব্যাচে পাঠদান</span>
+                            </li>
+                        </ul>
+                        <button onclick="selectBatchAndScroll('বিশেষ ব্যাচ (Special Care)')" class="w-full py-3 rounded-xl bg-forest-800 hover:bg-forest-700 text-white font-bold transition shadow-sm group-hover:bg-gold-500 group-hover:text-forest-950">
+                            এই ব্যাচে ভর্তি হোন
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Notice Board / Announcements -->
+    <section id="notices" class="py-16 bg-forest-50 border-y border-forest-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-10 gap-4">
+                <div>
+                    <span class="inline-block text-gold-600 font-bold text-sm uppercase tracking-wider mb-1">সর্বশেষ আপডেট</span>
+                    <h2 class="text-3xl font-bold text-forest-800">নোটিশ বোর্ড</h2>
+                </div>
+                <span class="inline-flex items-center gap-2 text-sm text-forest-700 font-medium bg-white px-4 py-2 rounded-full border border-forest-100 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-green-500"></span>
+                    সকল নোটিশ হালনাগাদ করা হয়েছে
+                </span>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Notice 1 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-cream-200 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-gold-400 transition">
+                    <div class="flex-shrink-0 w-20 text-center bg-forest-800 text-white rounded-xl py-2.5 px-2">
+                        <div class="text-xs text-gold-300 font-semibold">জানু ২০২৭</div>
+                        <div class="text-2xl font-bold leading-none mt-1">০১</div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-gold-100 text-gold-700 text-xs font-bold px-2.5 py-0.5 rounded-full">জরুরি</span>
+                            <span class="text-xs text-gray-500">ভর্তি বিজ্ঞপ্তি</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-forest-900">পঞ্চম থেকে দশম শ্রেণির নতুন ব্যাচের ক্লাস শুরু হচ্ছে আগামী ১লা জানুয়ারি।</h3>
+                        <p class="text-sm text-gray-600 mt-1">আসন সংখ্যা সীমিত। দ্রুত ভর্তি হয়ে আপনার সন্তানের আসন নিশ্চিত করুন।</p>
+                    </div>
+                </div>
+
+                <!-- Notice 2 -->
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-cream-200 flex flex-col sm:flex-row sm:items-center gap-4 hover:border-gold-400 transition">
+                    <div class="flex-shrink-0 w-20 text-center bg-cream-200 text-forest-900 rounded-xl py-2.5 px-2">
+                        <div class="text-xs text-forest-700 font-semibold">জানু ২০২৭</div>
+                        <div class="text-2xl font-bold leading-none mt-1">০৫</div>
+                    </div>
+                    <div class="flex-1">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="bg-forest-100 text-forest-800 text-xs font-bold px-2.5 py-0.5 rounded-full">মডেল টেস্ট</span>
+                            <span class="text-xs text-gray-500">এসএসসি ব্যাচ</span>
+                        </div>
+                        <h3 class="text-lg font-bold text-forest-900">নবম–দশম শ্রেণির শিক্ষার্থীদের মূল্যায়ন পরীক্ষা ও অভিভাবক মতবিনিময় সভা।</h3>
+                        <p class="text-sm text-gray-600 mt-1">পরীক্ষার সময়সূচি ও সিলেবাস ক্লাসে প্রদান করা হবে।</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Online Admission / Contact Form -->
+    <section id="admission" class="py-16 sm:py-24 bg-cream-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Contact Info Column -->
+                <div class="lg:col-span-5">
+                    <span class="inline-block text-gold-600 font-bold text-sm uppercase tracking-wider mb-2">ভর্তি ও যোগাযোগ</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-forest-800 mb-4">আজই যুক্ত হোন জ্ঞানকুঞ্জ পরিবারে</h2>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        ভর্তি সংক্রান্ত যেকোনো তথ্য, ব্যাচের সময়সূচি বা বিশেষ পরামর্শের জন্য আমাদের সাথে সরাসরি যোগাযোগ করুন অথবা পাশের অনলাইন ফর্মটি পূরণ করুন।
+                    </p>
+
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-200 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 font-medium">ফোন নম্বর</div>
+                                <div class="font-bold text-forest-900 font-english">+880 1XXX-XXXXXX</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-200 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 font-medium">ইমেইল</div>
+                                <div class="font-bold text-forest-900 font-english">gyankunjoacademy@gmail.com</div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4 bg-white p-4 rounded-2xl border border-cream-200 shadow-sm">
+                            <div class="w-11 h-11 rounded-xl bg-forest-50 text-forest-800 flex items-center justify-center flex-shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-gray-500 font-medium">ঠিকানা</div>
+                                <div class="font-bold text-forest-900">আপনার একাডেমির ঠিকানা এখানে যুক্ত করুন, বাংলাদেশ।</div>
+                            </div>
+                        </div>
+
+                        <!-- Facebook Page Link -->
+                        <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 w-full bg-[#1877F2] hover:bg-[#166FE5] text-white font-bold py-3.5 px-6 rounded-2xl shadow-md transition">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                            </svg>
+                            <span>আমাদের ফেসবুক পেজ ভিজিট করুন</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Form Column -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border border-cream-200">
+                        <h3 class="text-2xl font-bold text-forest-800 mb-2">অনলাইন ভর্তি আবেদন ফর্ম</h3>
+                        <p class="text-sm text-gray-500 mb-6">নিচের তথ্যগুলো সঠিকভাবে পূরণ করে জমা দিন। আমরা শীঘ্রই যোগাযোগ করবো।</p>
+
+                        <form id="admission-form" class="space-y-5">
+                            <div class="grid sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label for="student-name" class="block text-sm font-semibold text-gray-700 mb-1.5">শিক্ষার্থীর নাম <span class="text-red-500">*</span></label>
+                                    <input type="text" id="student-name" required placeholder="যেমন: তানভীর আহমেদ" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 outline-none transition">
+                                </div>
+                                <div>
+                                    <label for="phone" class="block text-sm font-semibold text-gray-700 mb-1.5">অভিভাবকের মোবাইল নম্বর <span class="text-red-500">*</span></label>
+                                    <input type="tel" id="phone" required placeholder="যেমন: 01XXXXXXXXX" class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 outline-none transition font-english">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="batch-select" class="block text-sm font-semibold text-gray-700 mb-1.5">শ্রেণি / ব্যাচ নির্বাচন করুন <span class="text-red-500">*</span></label>
+                                <select id="batch-select" required class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-white focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 outline-none transition">
+                                    <option value="">-- ব্যাচ নির্বাচন করুন --</option>
+                                    <option value="পঞ্চম শ্রেণি (Class 5)">পঞ্চম শ্রেণি (Class 5)</option>
+                                    <option value="ষষ্ঠ–অষ্টম শ্রেণি (Class 6-8)">ষষ্ঠ–অষ্টম শ্রেণি (Class 6–8)</option>
+                                    <option value="নবম–দশম শ্রেণি (SSC Preparation)">নবম–দশম শ্রেণি (SSC Preparation)</option>
+                                    <option value="বিশেষ ব্যাচ (Special Care)">বিশেষ ব্যাচ (Special Care)</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="message" class="block text-sm font-semibold text-gray-700 mb-1.5">বার্তা বা বিশেষ কোনো তথ্য (ঐচ্ছিক)</label>
+                                <textarea id="message" rows="3" placeholder="শিক্ষার্থীর বর্তমান স্কুল বা কোনো বিশেষ প্রয়োজন থাকলে লিখুন..." class="w-full px-4 py-3 rounded-xl border border-gray-300 focus:border-forest-700 focus:ring-2 focus:ring-forest-700/20 outline-none transition resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full bg-gradient-to-r from-forest-800 to-forest-700 hover:from-forest-700 hover:to-forest-800 text-white font-bold text-lg py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all transform hover:-translate-y-0.5">
+                                আবেদন জমা দিন
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Footer -->
+    <footer class="bg-forest-950 text-cream-100 pt-14 pb-8 border-t-4 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-forest-800">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-11 h-11 bg-cream-50 rounded-full p-1 flex items-center justify-center">
+                            <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-full">
+                                <circle cx="60" cy="60" r="56" fill="#faf8f2" stroke="#d4a017" stroke-width="3"/>
+                                <path d="M57 74 C57 62, 58 55, 60 44 C62 55, 63 62, 63 74 Z" fill="#134e2a"/>
+                                <path d="M60 22 C66 26, 68 34, 60 42 C52 34, 54 26, 60 22 Z" fill="#1b5e35"/>
+                                <polygon points="60,11 76,17 60,23 44,17" fill="#134e2a"/>
+                                <path d="M24 78 Q42 70 60 80 Q78 70 96 78 L93 90 Q76 82 60 92 Q44 82 27 90 Z" fill="#134e2a"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <div class="text-xl font-bold text-white">জ্ঞানকুঞ্জ একাডেমি</div>
+                            <div class="font-english text-[11px] font-bold text-gold-400 tracking-wider uppercase">Gyan Kunjo Academy</div>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream-200/80 leading-relaxed">
+                        “শেখার আনন্দ, আগামীর সম্ভাবনা” — পঞ্চম থেকে দশম শ্রেণির শিক্ষার্থীদের যত্নশীল গাইডলাইন ও মানসম্মত শিক্ষার বিশ্বস্ত ঠিকানা।
+                    </p>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-gold-400 font-bold mb-4 text-lg">দ্রুত লিংকসমূহ</h4>
+                    <ul class="space-y-2 text-sm text-cream-200/90">
+                        <li><a href="#home" class="hover:text-gold-300 transition">হোম</a></li>
+                        <li><a href="#about" class="hover:text-gold-300 transition">আমাদের বৈশিষ্ট্যসমূহ</a></li>
+                        <li><a href="#courses" class="hover:text-gold-300 transition">কোর্স ও ব্যাচসমূহ</a></li>
+                        <li><a href="#notices" class="hover:text-gold-300 transition">নোটিশ বোর্ড</a></li>
+                        <li><a href="#admission" class="hover:text-gold-300 transition">অনলাইন ভর্তি ফর্ম</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="text-gold-400 font-bold mb-4 text-lg">যুক্ত থাকুন</h4>
+                    <p class="text-sm text-cream-200/80 mb-4">একাডেমির সকল আপডেট, নোটিশ ও ক্লাসের খবর পেতে আমাদের ফেসবুক পেজে ফলো করুন।</p>
+                    <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-forest-800 hover:bg-forest-700 text-white px-4 py-2.5 rounded-xl text-sm font-medium border border-forest-700 transition">
+                        <svg class="w-4 h-4 fill-current text-gold-400" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        <span>Facebook Page</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-xs sm:text-sm text-cream-200/70">
+                © 2026 জ্ঞানকুঞ্জ একাডেমি (Gyan Kunjo Academy)। সর্বস্বত্ব সংরক্ষিত।
+            </div>
+        </div>
+    </footer>
+
+    <!-- Confirmation Modal (Instead of alert) -->
+    <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+        <div class="modal-enter bg-white rounded-3xl p-8 max-w-md w-full text-center shadow-2xl border-2 border-gold-500">
+            <div class="w-16 h-16 bg-forest-100 text-forest-800 rounded-full flex items-center justify-center mx-auto mb-4">
+                <svg class="w-9 h-9" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="text-2xl font-bold text-forest-900 mb-2">আবেদন সফল হয়েছে!</h3>
+            <p id="modal-message" class="text-gray-600 text-sm leading-relaxed mb-6">
+                ধন্যবাদ! আপনার ভর্তির আবেদনটি আমরা পেয়েছি। শীঘ্রই আমাদের প্রতিনিধি আপনার প্রদত্ত নম্বরে যোগাযোগ করবেন।
+            </p>
+            <button onclick="closeModal()" class="bg-forest-800 hover:bg-forest-700 text-white font-bold px-8 py-3 rounded-xl transition">
+                ঠিক আছে
+            </button>
+        </div>
+    </div>
+
+    <!-- JavaScript for Interactivity -->
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuOpenIcon = document.getElementById('menu-icon-open');
+        const menuCloseIcon = document.getElementById('menu-icon-close');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('hidden');
+            menuOpenIcon.classList.toggle('hidden');
+            menuCloseIcon.classList.toggle('hidden');
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMenu);
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (!mobileMenu.classList.contains('hidden')) toggleMenu();
+            });
+        });
+
+        // Pre-select batch in form and scroll smoothly
+        function selectBatchAndScroll(batchName) {
+            const selectEl = document.getElementById('batch-select');
+            selectEl.value = batchName;
+            document.getElementById('admission').scrollIntoView({ behavior: 'smooth' });
+            // Highlight select field briefly
+            selectEl.classList.add('ring-2', 'ring-gold-500');
+            setTimeout(() => selectEl.classList.remove('ring-2', 'ring-gold-500'), 1800);
+        }
+
+        // Admission Form Submission & Custom Modal
+        const form = document.getElementById('admission-form');
+        const modal = document.getElementById('success-modal');
+        const modalMessage = document.getElementById('modal-message');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const studentName = document.getElementById('student-name').value.trim();
+            const batch = document.getElementById('batch-select').value;
+            const phone = document.getElementById('phone').value.trim();
+
+            modalMessage.innerHTML = `ধন্যবাদ, <strong>${studentName}</strong>!<br><strong>${batch}</strong> ব্যাচে আপনার ভর্তির আবেদন সফলভাবে গৃহীত হয়েছে। শীঘ্রই আমাদের প্রতিনিধি <strong>${phone}</strong> নম্বরে যোগাযোগ করবেন।`;
+            modal.classList.remove('hidden');
+            form.reset();
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+
+        // Close modal when clicking outside card
+        modal.addEventListener('click', function(e) {
+            if (e.target === modal) closeModal();
+        });
+    </script>
+</body>
+</html>
